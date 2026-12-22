@@ -33,6 +33,7 @@ export function BenchmarkLab() {
     value: getMetricValue(row, metric, percentile),
   }));
   const maxVal = Math.max(...values.map((v) => v.value));
+  const minVal = Math.min(...values.map((v) => v.value));
 
   const ojVal = values.find((v) => v.row.tool === "oj")?.value ?? 1;
   const viteVal = values.find((v) => v.row.tool === "vite")?.value ?? 1;
@@ -49,10 +50,10 @@ export function BenchmarkLab() {
     calloutSub = `对比 Vite 默认（比 fbm 省 ${vsFbmRatio.toFixed(1)}×）`;
   } else if (vsViteRatio >= 1.05) {
     calloutTitle = `${vsViteRatio.toFixed(1)}× 更快`;
-    calloutSub = `对比 Vite 默认 (${viteVal}${meta.unit} -> ${ojVal}${meta.unit})`;
+    calloutSub = `对比 Vite 默认：${viteVal}${meta.unit} 降至 ${ojVal}${meta.unit}`;
   } else if (vsViteRatio >= 0.92) {
     calloutTitle = "持平";
-    calloutSub = `对比 Vite 默认 (${viteVal}${meta.unit} vs ${ojVal}${meta.unit})`;
+    calloutSub = `对比 Vite 默认（${viteVal}${meta.unit} vs ${ojVal}${meta.unit}）`;
   } else {
     calloutTitle = `${(ojVal / viteVal).toFixed(2)}×`;
     calloutSub = "相对 Vite 默认耗时比";
@@ -145,11 +146,19 @@ export function BenchmarkLab() {
                   : row.tool === "vite"
                     ? "bench-fill--vite"
                     : "bench-fill--fbm";
+              const isBest = value === minVal;
               return (
                 <div key={row.tool}>
                   <div className="bench-row__meta">
                     <div className="bench-row__name">
-                      <span>{row.label}</span>
+                      <span className="bench-row__title-line">
+                        <span>{row.label}</span>
+                        {isBest && (
+                          <span className={`bench-best-tag${row.tool === "oj" ? " bench-best-tag--oj" : ""}`}>
+                            最优
+                          </span>
+                        )}
+                      </span>
                       <span className="bench-row__sub">{row.sublabel}</span>
                     </div>
                     <div className={`bench-row__value${row.tool === "oj" ? " bench-row__value--oj" : ""}`}>

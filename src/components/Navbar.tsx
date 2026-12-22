@@ -18,6 +18,8 @@ const NAV_ITEMS = [
 export function Navbar({ theme, onToggleTheme }: NavbarProps) {
   const [activeSection, setActiveSection] = useState<string>("");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
@@ -41,6 +43,32 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
   }, []);
 
   useEffect(() => {
+    let ticking = false;
+    const updateScroll = () => {
+      const y = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setScrolled(y > 12);
+      setProgress(docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0);
+      ticking = false;
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateScroll);
+      }
+    };
+
+    updateScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
@@ -49,7 +77,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
 
   return (
     <>
-      <header className="navbar">
+      <header className={`navbar${scrolled ? " navbar--scrolled" : ""}`}>
         <div className="container navbar__inner">
           <a href="#top" className="brand-link" aria-label="返回 OJ 首页">
             <OjLogoMark size={28} />
@@ -102,6 +130,11 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
             </button>
           </div>
         </div>
+        <div
+          className="navbar__progress"
+          style={{ transform: `scaleX(${progress})` }}
+          aria-hidden="true"
+        />
       </header>
 
       <div className={`mobile-drawer${menuOpen ? " is-open" : ""}`} aria-hidden={!menuOpen}>
@@ -109,7 +142,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
           <a
             key={item.id}
             href={`#${item.id}`}
-            className="mobile-drawer__link"
+            className={`mobile-drawer__link${activeSection === item.id ? " mobile-drawer__link--active" : ""}`}
             onClick={() => setMenuOpen(false)}
           >
             {item.label}

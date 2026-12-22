@@ -1,13 +1,31 @@
 import { useState } from "react";
-import { Terminal } from "lucide-react";
+import { Check, Copy, Terminal } from "lucide-react";
 import { ARCHITECTURE_MODULES } from "@/data/ojData";
 import { RichText } from "@/components/RichText";
 
 export function ArchitectureExplorer() {
   const [activeId, setActiveId] = useState(ARCHITECTURE_MODULES[0].id);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const active =
     ARCHITECTURE_MODULES.find((item) => item.id === activeId) ?? ARCHITECTURE_MODULES[0];
+
+  const handleCopyCli = async () => {
+    try {
+      await navigator.clipboard.writeText(active.cliHint);
+    } catch {
+      const textarea = document.createElement("textarea");
+      textarea.value = active.cliHint;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+    }
+    setCopiedId(active.id);
+    window.setTimeout(() => setCopiedId((curr) => (curr === active.id ? null : curr)), 1800);
+  };
+
+  const isCopied = copiedId === active.id;
 
   return (
     <section id="architecture" className="section section--alt">
@@ -37,7 +55,7 @@ export function ArchitectureExplorer() {
           ))}
         </div>
 
-        <div className="arch-inspector" role="tabpanel">
+        <div className="arch-inspector panel-enter" key={active.id} role="tabpanel">
           <div>
             <span className="chip chip--accent">
               Stage {active.step} · {active.crate}
@@ -59,14 +77,15 @@ export function ArchitectureExplorer() {
           </div>
 
           <div className="arch-side">
-            <div className="arch-spec">
-              <div className="arch-spec__label">核心收益</div>
-              <div className="arch-spec__value">{active.role}</div>
-            </div>
-
-            <div className="arch-spec">
-              <div className="arch-spec__label">一句话概括</div>
-              <div className="arch-spec__value">{active.summary}</div>
+            <div className="arch-spec-card">
+              <div className="arch-spec-row">
+                <div className="arch-spec__label">核心收益</div>
+                <div className="arch-spec__value">{active.role}</div>
+              </div>
+              <div className="arch-spec-row">
+                <div className="arch-spec__label">一句话概括</div>
+                <div className="arch-spec__value">{active.summary}</div>
+              </div>
             </div>
 
             <div className="terminal">
@@ -76,10 +95,19 @@ export function ArchitectureExplorer() {
                   <span />
                   <span />
                 </span>
-                <span>
-                  <Terminal size={12} style={{ display: "inline", verticalAlign: "-2px", marginRight: 5 }} />
-                  对应 CLI 命令
+                <span className="terminal__title">
+                  <Terminal size={12} />
+                  <span>对应 CLI 命令</span>
                 </span>
+                <button
+                  type="button"
+                  id="arch-copy-cli"
+                  className={`term-copy-btn${isCopied ? " is-copied" : ""}`}
+                  onClick={handleCopyCli}
+                >
+                  {isCopied ? <Check size={12} /> : <Copy size={12} />}
+                  <span>{isCopied ? "已复制" : "复制"}</span>
+                </button>
               </div>
               <div className="terminal__body">
                 <div>

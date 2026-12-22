@@ -11,24 +11,35 @@ import { RichText } from "@/components/RichText";
 export function QuickstartSection() {
   const [installId, setInstallId] = useState(INSTALL_METHODS[0].id);
   const [copied, setCopied] = useState(false);
+  const [copiedCli, setCopiedCli] = useState<string | null>(null);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const method =
     INSTALL_METHODS.find((item) => item.id === installId) ?? INSTALL_METHODS[0];
 
-  const handleCopy = async () => {
+  const writeClipboard = async (text: string) => {
     try {
-      await navigator.clipboard.writeText(method.command);
+      await navigator.clipboard.writeText(text);
     } catch {
       const textarea = document.createElement("textarea");
-      textarea.value = method.command;
+      textarea.value = text;
       document.body.appendChild(textarea);
       textarea.select();
       document.execCommand("copy");
       document.body.removeChild(textarea);
     }
+  };
+
+  const handleCopy = async () => {
+    await writeClipboard(method.command);
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1800);
+  };
+
+  const handleCopyCli = async (cmd: string) => {
+    await writeClipboard(cmd);
+    setCopiedCli(cmd);
+    window.setTimeout(() => setCopiedCli((curr) => (curr === cmd ? null : curr)), 1600);
   };
 
   return (
@@ -108,19 +119,19 @@ export function QuickstartSection() {
               </div>
               <div className="terminal__body">
                 <pre style={{ margin: 0, whiteSpace: "pre-wrap" }}>
-                  {`export default {
-  resolve: {
-    tsconfigPaths: true,
-  },
-  server: {
-    port: 5199,
-  },
-};`}
+                  <span className="term-accent">export default</span> {"{\n"}
+                  {"  "}<span className="term-cyan">resolve</span>: {"{\n"}
+                  {"    "}<span className="term-cyan">tsconfigPaths</span>: <span className="term-ok">true</span>,{"\n"}
+                  {"  },\n"}
+                  {"  "}<span className="term-cyan">server</span>: {"{\n"}
+                  {"    "}<span className="term-cyan">port</span>: <span className="term-warn">5199</span>,{"\n"}
+                  {"  },\n"}
+                  {"};"}
                 </pre>
               </div>
             </div>
 
-            <div style={{ marginTop: 14, display: "flex", gap: 10, flexWrap: "wrap" }}>
+            <div className="qs-links">
               <a
                 href="https://github.com/lovablelabs/oj/releases/tag/v0.5.20"
                 target="_blank"
@@ -141,16 +152,29 @@ export function QuickstartSection() {
           </div>
         </div>
 
-        <h3 className="faq-heading" style={{ fontSize: "1.25rem", marginBottom: 14 }}>
-          常用 CLI 命令速查
-        </h3>
+        <h3 className="faq-heading faq-heading--compact">常用 CLI 命令速查</h3>
         <div className="cli-grid">
-          {CLI_COMMANDS.map((item) => (
-            <div key={item.cmd} className="cli-row">
-              <code className="cli-row__cmd">{item.cmd}</code>
-              <span className="cli-row__desc">{item.desc}</span>
-            </div>
-          ))}
+          {CLI_COMMANDS.map((item) => {
+            const isRowCopied = copiedCli === item.cmd;
+            return (
+              <button
+                key={item.cmd}
+                type="button"
+                className={`cli-row${isRowCopied ? " is-copied" : ""}`}
+                onClick={() => handleCopyCli(item.cmd)}
+                title="点击复制命令"
+              >
+                <div className="cli-row__top">
+                  <code className="cli-row__cmd">{item.cmd}</code>
+                  <span className="cli-row__action">
+                    {isRowCopied ? <Check size={12} /> : <Copy size={12} />}
+                    <span>{isRowCopied ? "已复制" : "复制"}</span>
+                  </span>
+                </div>
+                <span className="cli-row__desc">{item.desc}</span>
+              </button>
+            );
+          })}
         </div>
 
         <div className="faq-wrap">
@@ -165,16 +189,21 @@ export function QuickstartSection() {
                   aria-expanded={isOpen}
                   onClick={() => setOpenFaq(isOpen ? null : idx)}
                 >
-                  <span>
-                    <RichText text={item.q} />
+                  <span className="faq-trigger__main">
+                    <span className="faq-index">{String(idx + 1).padStart(2, "0")}</span>
+                    <span>
+                      <RichText text={item.q} />
+                    </span>
                   </span>
                   <ChevronDown size={18} className="faq-icon" />
                 </button>
-                {isOpen && (
-                  <div className="faq-answer">
-                    <RichText text={item.a} />
+                <div className="faq-panel" aria-hidden={!isOpen}>
+                  <div className="faq-panel__inner">
+                    <div className="faq-answer">
+                      <RichText text={item.a} />
+                    </div>
                   </div>
-                )}
+                </div>
               </div>
             );
           })}

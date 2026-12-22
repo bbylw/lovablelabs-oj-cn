@@ -4,7 +4,8 @@
   --bg-elevated: #fffdf9;
   --surface: #f2ece3;
   --surface-strong: #e8dfd2;
-  --surface-glass: rgba(250, 247, 242, 0.94);
+  --surface-glass: rgba(250, 247, 242, 0.96);
+  --card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.7);
 
   --ink: #161412;
   --ink-secondary: #4a433d;
@@ -82,7 +83,8 @@
   --bg-elevated: #1c1815;
   --surface: #231e1a;
   --surface-strong: #2e2721;
-  --surface-glass: rgba(20, 18, 16, 0.94);
+  --surface-glass: rgba(20, 18, 16, 0.96);
+  --card-highlight: inset 0 1px 0 rgba(255, 248, 238, 0.05);
 
   --ink: #f4efe6;
   --ink-secondary: #cec5b8;

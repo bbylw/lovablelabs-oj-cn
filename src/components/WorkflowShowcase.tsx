@@ -56,6 +56,7 @@ export function WorkflowShowcase() {
   const [apiKey, setApiKey] = useState("pk_live_demo_42");
   const [envState, setEnvState] = useState<"unbound" | "bound">("bound");
   const [lastPush, setLastPush] = useState({ apiUrl: "/_port_8001", apiKey: "pk_live_demo_42" });
+  const [pushCount, setPushCount] = useState(0);
 
   // TanStack Start route selection
   const [routeIdx, setRouteIdx] = useState(3);
@@ -67,12 +68,14 @@ export function WorkflowShowcase() {
   const handleBindEnv = () => {
     setLastPush({ apiUrl: apiUrl.trim(), apiKey: apiKey.trim() });
     setEnvState(apiUrl.trim() && apiKey.trim() ? "bound" : "unbound");
+    setPushCount((n) => n + 1);
   };
 
   const handleUnsetKey = () => {
     setApiKey("");
     setLastPush({ apiUrl: apiUrl.trim(), apiKey: "" });
     setEnvState("unbound");
+    setPushCount((n) => n + 1);
   };
 
   return (
@@ -140,7 +143,7 @@ export function WorkflowShowcase() {
         </div>
 
         {tab === "bridge" && (
-          <div className="workflow-stage" role="tabpanel">
+          <div className="workflow-stage panel-enter" key="bridge" role="tabpanel">
             <div>
               <h3 className="workflow-stage__title">免 Playwright 的热重载安全页面桥</h3>
               <p className="workflow-stage__desc">
@@ -176,7 +179,7 @@ export function WorkflowShowcase() {
                 </span>
                 <span>{currentBridge.meta}</span>
               </div>
-              <div className="terminal__body">
+              <div className="terminal__body panel-enter" key={currentBridge.id}>
                 <div className="term-dim"># 模拟请求 / 执行指令</div>
                 <div style={{ marginBottom: 14 }}>
                   <span className="term-accent">$ </span>
@@ -192,7 +195,7 @@ export function WorkflowShowcase() {
         )}
 
         {tab === "env" && (
-          <div className="workflow-stage" role="tabpanel">
+          <div className="workflow-stage panel-enter" key="env" role="tabpanel">
             <div>
               <h3 className="workflow-stage__title">无需重启开发服务器的运行时环境变量</h3>
               <p className="workflow-stage__desc">
@@ -228,6 +231,11 @@ export function WorkflowShowcase() {
                   <button type="button" className="btn--ghost" onClick={handleUnsetKey}>
                     清空 KEY (null)
                   </button>
+                  {pushCount > 0 && (
+                    <span className="chip chip--olive" key={pushCount}>
+                      已推送 #{pushCount}
+                    </span>
+                  )}
                 </div>
               </div>
             </div>
@@ -245,7 +253,7 @@ export function WorkflowShowcase() {
                 <div className="term-dim">
                   # 启动命令: OJ_RUNTIME_ENV_KEYS=VITE_API_URL,VITE_API_KEY oj dev
                 </div>
-                <pre style={{ margin: "10px 0 0", whiteSpace: "pre-wrap" }}>
+                <pre style={{ margin: "10px 0 0", whiteSpace: "pre-wrap" }} key={pushCount}>
                   {JSON.stringify(
                     {
                       state: envState,
@@ -275,7 +283,7 @@ export function WorkflowShowcase() {
         )}
 
         {tab === "start" && (
-          <div className="workflow-stage" role="tabpanel">
+          <div className="workflow-stage panel-enter" key="start" role="tabpanel">
             <div>
               <h3 className="workflow-stage__title">Rust 原生驱动 TanStack Start</h3>
               <p className="workflow-stage__desc">
@@ -309,7 +317,7 @@ export function WorkflowShowcase() {
                 </span>
                 <span>GET /@oj/tanstack/routes.json</span>
               </div>
-              <div className="terminal__body">
+              <div className="terminal__body panel-enter" key={selectedRoute.id}>
                 <div className="term-dim"># 当前选中路由详情（点击左侧列表切换）</div>
                 <pre style={{ margin: "10px 0 14px", color: "var(--term-orange)", whiteSpace: "pre-wrap" }}>
                   {JSON.stringify(
@@ -333,7 +341,7 @@ export function WorkflowShowcase() {
         )}
 
         {tab === "ssr" && (
-          <div className="workflow-stage" role="tabpanel">
+          <div className="workflow-stage panel-enter" key="ssr" role="tabpanel">
             <div>
               <h3 className="workflow-stage__title">流式 SSR 与零插件 JSX 源码标签</h3>
               <p className="workflow-stage__desc">
@@ -364,26 +372,45 @@ export function WorkflowShowcase() {
                 <span>编译后 JSX 预览 · src/App.tsx</span>
               </div>
               <div className="terminal__body">
-                <pre style={{ margin: 0, whiteSpace: "pre-wrap" }}>
-                  {tagsEnabled
-                    ? `<main data-tsd-source="/src/App.tsx:12:5">
-  <h1 data-tsd-source="/src/App.tsx:13:7">
-    OJ 实时预览
-  </h1>
-  <button data-tsd-source="/src/App.tsx:16:7">
-    点击计数
-  </button>
-  <> {/* Fragment 自动跳过 */} </>
-</main>`
-                    : `<main>
-  <h1>
-    OJ 实时预览
-  </h1>
-  <button>
-    点击计数
-  </button>
-  <> {/* 生产构建自动移除全部源码标签 */} </>
-</main>`}
+                <pre className="jsx-preview">
+                  <span className="term-cyan">&lt;main</span>
+                  {tagsEnabled && (
+                    <>
+                      {" "}
+                      <span className="term-tag-hl">data-tsd-source="/src/App.tsx:12:5"</span>
+                    </>
+                  )}
+                  <span className="term-cyan">&gt;</span>
+                  {"\n  "}
+                  <span className="term-cyan">&lt;h1</span>
+                  {tagsEnabled && (
+                    <>
+                      {" "}
+                      <span className="term-tag-hl">data-tsd-source="/src/App.tsx:13:7"</span>
+                    </>
+                  )}
+                  <span className="term-cyan">&gt;</span>
+                  {"\n    OJ 实时预览\n  "}
+                  <span className="term-cyan">&lt;/h1&gt;</span>
+                  {"\n  "}
+                  <span className="term-cyan">&lt;button</span>
+                  {tagsEnabled && (
+                    <>
+                      {" "}
+                      <span className="term-tag-hl">data-tsd-source="/src/App.tsx:16:7"</span>
+                    </>
+                  )}
+                  <span className="term-cyan">&gt;</span>
+                  {"\n    点击计数\n  "}
+                  <span className="term-cyan">&lt;/button&gt;</span>
+                  {"\n  "}
+                  <span className="term-cyan">&lt;&gt;</span>{" "}
+                  <span className="term-dim">
+                    {tagsEnabled ? "{/* Fragment 自动跳过 */}" : "{/* 生产构建自动移除全部源码标签 */}"}
+                  </span>{" "}
+                  <span className="term-cyan">&lt;/&gt;</span>
+                  {"\n"}
+                  <span className="term-cyan">&lt;/main&gt;</span>
                 </pre>
               </div>
             </div>
@@ -391,7 +418,7 @@ export function WorkflowShowcase() {
         )}
 
         {tab === "typecheck" && (
-          <div className="workflow-stage" role="tabpanel">
+          <div className="workflow-stage panel-enter" key="typecheck" role="tabpanel">
             <div>
               <h3 className="workflow-stage__title">Rust 原生 TypeScript 7 检查与类型 Lint</h3>
               <p className="workflow-stage__desc">

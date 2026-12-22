@@ -136,23 +136,33 @@ export function EnginelessLab() {
 
               <div className="readout-metrics">
                 <div className="mini-stat">
-                  <div className="mini-stat__val mini-stat__val--accent">{tier.firstRootMs}ms</div>
+                  <div className="mini-stat__val mini-stat__val--accent">
+                    {tier.firstRootMs}
+                    <span className="mini-stat__unit">ms</span>
+                  </div>
                   <div className="mini-stat__label">
                     首个 <code className="inline-code">/</code> 响应
                   </div>
                 </div>
                 <div className="mini-stat">
-                  <div className="mini-stat__val">{tier.firstModuleMs}ms</div>
+                  <div className="mini-stat__val">
+                    {tier.firstModuleMs}
+                    <span className="mini-stat__unit">ms</span>
+                  </div>
                   <div className="mini-stat__label">首个模块返回</div>
                 </div>
                 <div className="mini-stat">
                   <div className={`mini-stat__val${tier.rssMb === 42 ? " mini-stat__val--olive" : ""}`}>
-                    {tier.rssMb}MB
+                    {tier.rssMb}
+                    <span className="mini-stat__unit">MB</span>
                   </div>
                   <div className="mini-stat__label">进程 RSS 内存</div>
                 </div>
                 <div className="mini-stat">
-                  <div className="mini-stat__val">{tier.threads}</div>
+                  <div className="mini-stat__val">
+                    {tier.threads}
+                    <span className="mini-stat__unit">个</span>
+                  </div>
                   <div className="mini-stat__label">系统线程总数</div>
                 </div>
               </div>
@@ -194,14 +204,18 @@ export function EnginelessLab() {
 
               <div className="thread-matrix">
                 <div className="thread-matrix__label">
-                  <strong>V8 引擎线程矩阵</strong>：当前活跃{" "}
-                  <span className="num-mono">{tier.v8Threads}</span> / 8
+                  <strong>V8 引擎线程矩阵</strong>：{" "}
+                  <span className="num-mono">{tier.v8Threads}</span> / 8 ·{" "}
+                  <span className={tier.v8Threads === 0 ? "thread-matrix__state--ok" : "thread-matrix__state--active"}>
+                    {tier.v8Threads === 0 ? "零 V8 占用" : "已按需唤醒"}
+                  </span>
                 </div>
                 <div className="thread-dots" aria-label={`活跃 V8 线程数 ${tier.v8Threads}`}>
                   {Array.from({ length: 8 }).map((_, idx) => (
                     <span
                       key={idx}
                       className={`thread-dot${idx < tier.v8Threads ? " is-active" : ""}`}
+                      style={{ transitionDelay: `${idx * 25}ms` }}
                     />
                   ))}
                 </div>
@@ -218,7 +232,11 @@ export function EnginelessLab() {
                 </div>
                 <div className="terminal__body">
                   {tier.logs.map((line, i) => (
-                    <div key={i}>
+                    <div
+                      key={i}
+                      className="log-line"
+                      style={{ animationDelay: `${i * 70}ms` }}
+                    >
                       <span className="term-accent">&gt; </span>
                       <span className={i === tier.logs.length - 1 ? "term-ok" : "term-dim"}>
                         {line}

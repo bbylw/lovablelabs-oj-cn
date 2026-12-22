@@ -104,19 +104,22 @@ export function HeroSection() {
           </div>
 
           <div className="hero-visual">
-            <div className="hero-art-frame">
-              <img
-                src="/oj-spill.png"
-                alt="OJ 官方插画：倾倒的橙汁盒正倾泻出鲜亮橙汁"
-                className="hero-art-img"
-                width={947}
-                height={623}
-                loading="eager"
-              />
-              <div className="hero-art-caption">
-                <span>OXC · LightningCSS · Rolldown · tsrs</span>
+            <figure className="hero-art-frame">
+              <div className="hero-art-stage">
+                <img
+                  src="/oj-spill.png"
+                  alt="OJ 官方插画：倾倒的橙汁盒正倾泻出鲜亮橙汁"
+                  className="hero-art-img"
+                  width={947}
+                  height={623}
+                  loading="eager"
+                />
               </div>
-            </div>
+              <figcaption className="hero-art-bar">
+                <span>OXC · LightningCSS · Rolldown · tsrs</span>
+                <span className="hero-art-bar__tag">Rust Native</span>
+              </figcaption>
+            </figure>
 
             <div className="telemetry-strip" aria-label="零引擎热启动实测指标">
               <div className="telemetry-cell">
