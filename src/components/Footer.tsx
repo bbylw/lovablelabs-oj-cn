@@ -5,7 +5,7 @@ export function Footer() {
     <footer className="footer">
       <div className="container">
         <div className="footer__grid">
-          <div>
+          <div className="footer__brand">
             <a href="#top" className="brand-link" aria-label="返回顶部">
               <OjLogoMark size={26} />
               <span className="brand-wordmark">oj</span>
@@ -19,7 +19,7 @@ export function Footer() {
             </div>
           </div>
 
-          <div>
+          <div className="footer__col">
             <div className="footer__col-title">页面导览</div>
             <ul className="footer__links">
               <li>
@@ -40,7 +40,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div>
+          <div className="footer__col">
             <div className="footer__col-title">官方资源</div>
             <ul className="footer__links">
               <li>
@@ -70,9 +70,9 @@ export function Footer() {
             </ul>
           </div>
 
-          <div>
+          <div className="footer__col footer__col--wide">
             <div className="footer__col-title">底层生态</div>
-            <ul className="footer__links">
+            <ul className="footer__links footer__links--wide">
               <li>
                 <a href="https://oxc.rs" target="_blank" rel="noreferrer">
                   OXC / oxlint
@@ -98,8 +98,8 @@ export function Footer() {
         </div>
 
         <div className="footer__bottom">
-          <span>MIT License · 数据严格对齐 lovablelabs/oj v0.5.20 官方文档</span>
-          <span>本站技术栈：React 19.3.1 · oj 0.5.20 · pnpm 12.21 · TypeScript 7.1</span>
+          <span>MIT License · 数据对齐 lovablelabs/oj v0.5.20 官方文档</span>
+          <span>React 19.3.1 · oj 0.5.20 · pnpm 12.30 · TypeScript 7.1</span>
         </div>
       </div>
     </footer>

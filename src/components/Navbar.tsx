@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Menu, Moon, Sun, X, ArrowUpRight } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { OjLogoMark } from "@/components/OjBrand";
 
 interface NavbarProps {
@@ -88,7 +88,6 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
               className="nav-gh"
             >
               <span>GitHub</span>
-              <ArrowUpRight size={14} />
             </a>
 
             <button
@@ -125,7 +124,6 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
             onClick={() => setMenuOpen(false)}
           >
             <span>访问 GitHub 仓库</span>
-            <ArrowUpRight size={16} />
           </a>
         </div>
       </div>

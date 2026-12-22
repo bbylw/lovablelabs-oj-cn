@@ -4,7 +4,7 @@
   "type": "module",
   "version": "0.5.20",
   "description": "OJ (lovablelabs/oj) — 零引擎 Rust 下一代前端构建工具网站，基于 React 19 + oj + pnpm 构建",
-  "packageManager": "pnpm@12.21.0",
+  "packageManager": "pnpm@12.30.1",
   "scripts": {
     "dev": "node scripts/oj.mjs dev .",
     "build": "node scripts/oj.mjs build .",

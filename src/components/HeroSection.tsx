@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowDownRight, Check, Copy, Layers, ShieldCheck, Zap } from "lucide-react";
+import { Check, Copy, Layers, ShieldCheck, Zap } from "lucide-react";
 
 const HERO_COMMANDS = [
   { id: "brew", label: "Homebrew", cmd: "brew install lovable-oj" },
@@ -84,7 +84,6 @@ export function HeroSection() {
             <div className="hero__ctas">
               <a href="#engineless" className="btn btn--primary">
                 <span>体验零引擎模拟</span>
-                <ArrowDownRight size={17} />
               </a>
               <a href="#benchmarks" className="btn btn--secondary">
                 <span>查看实测基准数据</span>

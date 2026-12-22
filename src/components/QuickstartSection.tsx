@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Check, ChevronDown, Copy, ExternalLink } from "lucide-react";
+import { Check, ChevronDown, Copy } from "lucide-react";
 import {
   CLI_COMMANDS,
   FAQ_ITEMS,
@@ -126,20 +126,16 @@ export function QuickstartSection() {
                 target="_blank"
                 rel="noreferrer"
                 className="btn--ghost"
-                style={{ display: "inline-flex", alignItems: "center", gap: 6 }}
               >
                 <span>下载 v0.5.20 发布包</span>
-                <ExternalLink size={13} />
               </a>
               <a
                 href="https://lovable.dev/blog/faster-previews-oj"
                 target="_blank"
                 rel="noreferrer"
                 className="btn--ghost"
-                style={{ display: "inline-flex", alignItems: "center", gap: 6 }}
               >
                 <span>阅读官方工程博客</span>
-                <ExternalLink size={13} />
               </a>
             </div>
           </div>
