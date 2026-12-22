@@ -106,8 +106,11 @@ export function HeroSection() {
           <div className="hero-visual">
             <div className="hero-art-frame">
               <img
-                src="/oj-hero-art.jpg"
-                alt="晶体棱镜倾泻鲜榨橙汁与精密拉丝金属构件交织的雕塑视觉"
+                src="/oj-spill.png"
+                alt="OJ 官方插画：倾倒的橙汁盒正倾泻出鲜亮橙汁"
+                className="hero-art-img"
+                width={947}
+                height={623}
                 loading="eager"
               />
               <div className="hero-art-caption">

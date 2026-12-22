@@ -323,22 +323,29 @@
   position: relative;
   border-radius: var(--radius-xl);
   overflow: hidden;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   background: var(--art-bg);
   box-shadow: var(--shadow-lg);
   aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(24px, 3.6vw, 44px) clamp(22px, 3.2vw, 38px) clamp(50px, 5.2vw, 66px);
 }
 
-.hero-art-frame img {
+.hero-art-frame .hero-art-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  max-width: 440px;
+  object-fit: contain;
   filter: var(--art-filter);
-  transition: transform 0.8s var(--ease-out), filter 0.3s var(--ease-out);
+  transform-origin: 48% 58%;
+  transition: transform 0.45s var(--ease-spring), filter 0.3s var(--ease-out);
+  will-change: transform;
 }
 
-.hero-art-frame:hover img {
-  transform: scale(1.028);
+.hero-art-frame:hover .hero-art-img {
+  transform: translateY(-5px) rotate(-1.6deg) scale(1.03);
 }
 
 .hero-art-caption {
